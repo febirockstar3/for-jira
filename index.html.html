@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For JIRA — Happy Birthday, My Love</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel Decorative, Cormorant Garamond, and Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        gothic: ['"Cinzel Decorative"', 'serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#070608',
+                        velvet: '#110c12',
+                        crimson: '#6e0d1d',
+                        blood: '#991124',
+                        antique: '#c9a97e',
+                        parchment: '#161115',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Gothic Aesthetics & Animations */
+        body {
+            background-color: #070608;
+            color: #e5dce0;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Vignette & Noise Texture Overlay */
+        .vignette-overlay {
+            background: radial-gradient(circle at center, transparent 40%, rgba(3, 2, 4, 0.92) 100%);
+            pointer-events: none;
+        }
+
+        /* Glowing Crimson Aura */
+        .crimson-glow {
+            text-shadow: 0 0 25px rgba(153, 17, 36, 0.55), 0 0 50px rgba(110, 13, 29, 0.3);
+        }
+
+        .gold-glow {
+            text-shadow: 0 0 18px rgba(201, 169, 126, 0.35);
+        }
+
+        /* Fade In Up Animation */
+        @keyframes fadeUpSlow {
+            0% {
+                opacity: 0;
+                transform: translateY(28px);
+                filter: blur(4px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        .animate-opening-1 {
+            animation: fadeUpSlow 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .animate-opening-2 {
+            opacity: 0;
+            animation: fadeUpSlow 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
+        }
+
+        .animate-opening-3 {
+            opacity: 0;
+            animation: fadeUpSlow 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1.3s forwards;
+        }
+
+        /* Envelope & Wax Seal Styling */
+        .envelope-wrapper {
+            perspective: 1200px;
+        }
+
+        .envelope-flap {
+            transform-origin: top center;
+            transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s ease;
+            clip-path: polygon(0 0, 100% 0, 50% 58%);
+        }
+
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
+
+        .wax-seal {
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.85), inset 0 2px 6px rgba(255, 120, 140, 0.25);
+        }
+
+        .wax-seal:hover {
+            transform: translate(-50%, -50%) scale(1.08);
+            box-shadow: 0 0 30px rgba(153, 17, 36, 0.8), inset 0 2px 8px rgba(255, 140, 150, 0.4);
+        }
+
+        .envelope-open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.4) rotate(25deg);
+            pointer-events: none;
+        }
+
+        /* Letter Modal / Unfolded Card Animation */
+        .letter-paper {
+            background: linear-gradient(165deg, #161015 0%, #0d090d 60%, #140b10 100%);
+            border: 1px solid rgba(201, 169, 126, 0.28);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.95), 0 0 40px rgba(110, 13, 29, 0.2);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Infinite Rolling Filmstrip Animation */
+        @keyframes rollingReel {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .rolling-track {
+            display: flex;
+            width: max-content;
+            animation: rollingReel 28s linear infinite;
+        }
+
+        .rolling-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* Gothic Ornate Frame */
+        .gothic-frame {
+            background: linear-gradient(145deg, #171116, #0a080a);
+            border: 1px solid rgba(201, 169, 126, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.85), inset 0 0 20px rgba(110, 13, 29, 0.15);
+            transition: transform 0.4s ease, border-color 0.4s ease;
+        }
+
+        .gothic-frame:hover {
+            transform: translateY(-6px) scale(1.02);
+            border-color: rgba(153, 17, 36, 0.75);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070608;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3d0c15;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6e0d1d;
+        }
+    </style>
+</head>
+<body class="font-serif antialiased selection:bg-blood selection:text-white">
+
+    <!-- Ambient Particle Canvas (Floating Crimson Embers & Dark Dust) -->
+    <canvas id="emberCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+    <div class="fixed inset-0 vignette-overlay z-10"></div>
+
+    <!-- =====================================================================
+         SECTION 1: OPENING ("Hey thank you for being with me, Love")
+    ====================================================================== -->
+    <header class="relative z-20 min-h-screen flex flex-col items-center justify-center px-6 text-center">
+        <!-- Top Gothic Ornament SVG -->
+        <div class="animate-opening-1 mb-6 text-antique/70">
+            <svg class="w-28 h-10 mx-auto" viewBox="0 0 160 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M80 6L86 20L100 25L86 30L80 44L74 30L60 25L74 20L80 6Z" stroke="currentColor" stroke-width="1.2" fill="rgba(153,17,36,0.2)"/>
+                <path d="M52 25H10M108 25H150" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 3"/>
+                <circle cx="80" cy="25" r="3" fill="#991124"/>
+                <path d="M45 25C35 15 22 18 18 25C22 32 35 35 45 25Z" stroke="currentColor" stroke-width="0.9"/>
+                <path d="M115 25C125 15 138 18 142 25C138 32 125 35 115 25Z" stroke="currentColor" stroke-width="0.9"/>
+            </svg>
+        </div>
+
+        <!-- Subtle Date / Monogram Tag -->
+        <p class="animate-opening-1 font-sans text-xs tracking-[0.4em] uppercase text-antique/80 mb-5">
+            Exclusive To &bull; JIRA
+        </p>
+
+        <!-- Main Required Opening Quote -->
+        <h1 class="animate-opening-2 font-gothic text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-wide text-stone-100 leading-tight max-w-4xl crimson-glow">
+            “Hey thank you for being with me, <span class="text-blood italic font-serif font-bold">Love</span>”
+        </h1>
+
+        <!-- Atmospheric Subtext -->
+        <p class="animate-opening-3 mt-6 max-w-xl text-lg sm:text-xl italic text-stone-400 leading-relaxed">
+            In a world full of noise and shadows, having you belong beside me is the only thing that feels real.
+        </p>
+
+        <!-- Scroll Down Cue -->
+        <a href="#letter-section" class="animate-opening-3 mt-16 group flex flex-col items-center gap-3 text-antique/70 hover:text-stone-200 transition-colors duration-300">
+            <span class="font-sans text-[11px] uppercase tracking-[0.35em]">Scroll to unseal</span>
+            <div class="w-[1px] h-14 bg-gradient-to-b from-blood via-antique/50 to-transparent group-hover:h-16 transition-all duration-500"></div>
+        </a>
+    </header>
+
+    <!-- =====================================================================
+         SECTION 2: INTERACTIVE HAPPY BIRTHDAY LETTER BOX (KOTAK SURAT)
+    ====================================================================== -->
+    <section id="letter-section" class="relative z-20 min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 py-24">
+        <div class="text-center mb-12 max-w-lg">
+            <span class="font-sans text-[11px] uppercase tracking-[0.35em] text-blood font-semibold">Sealed For Your Eyes Only</span>
+            <h2 class="font-gothic text-2xl sm:text-4xl text-stone-100 mt-2 gold-glow">A Letter For JIRA</h2>
+            <p id="envelope-hint" class="text-stone-400 italic text-base sm:text-lg mt-2">
+                Tap the crimson wax seal to break it open.
+            </p>
+        </div>
+
+        <!-- Interactive Envelope Container -->
+        <div id="envelope-box" class="envelope-wrapper w-full max-w-xl mx-auto">
+            <!-- Closed / Opening Envelope Visual -->
+            <div id="envelope-card" onclick="toggleEnvelope()" role="button" tabindex="0" aria-label="Open Birthday Letter"
+                 class="relative w-full h-72 sm:h-80 rounded-2xl bg-gradient-to-b from-[#181117] to-[#0c080b] border border-antique/30 shadow-[0_25px_60px_rgba(0,0,0,0.9)] cursor-pointer overflow-hidden transition-all duration-700 hover:border-blood/60">
+                
+                <!-- Subtle Inner Gothic Border -->
+                <div class="absolute inset-3 rounded-xl border border-antique/15 pointer-events-none"></div>
+
+                <!-- Envelope Bottom Pocket Lines -->
+                <div class="absolute inset-0 pointer-events-none">
+                    <svg class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 400 260">
+                        <path d="M0 260 L200 135 L400 260" fill="rgba(12, 8, 11, 0.9)" stroke="rgba(201, 169, 126, 0.2)" stroke-width="1"/>
+                        <path d="M0 0 L150 130 M400 0 L250 130" stroke="rgba(201, 169, 126, 0.14)" stroke-width="1"/>
+                    </svg>
+                </div>
+
+                <!-- Top Flap -->
+                <div class="envelope-flap absolute top-0 left-0 w-full h-full bg-gradient-to-b from-[#231620] to-[#140d13] border-b border-antique/30 z-20"></div>
+
+                <!-- Recipient Label on Envelope -->
+                <div class="absolute bottom-6 inset-x-0 text-center z-10 pointer-events-none">
+                    <p class="font-gothic text-lg sm:text-xl tracking-[0.25em] text-antique/90">JIRA</p>
+                    <p class="font-sans text-[10px] tracking-[0.3em] uppercase text-stone-500 mt-1">Birthday Devotion</p>
+                </div>
+
+                <!-- Crimson Wax Seal Button -->
+                <button type="button" id="wax-seal-btn"
+                        class="wax-seal absolute top-[54%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-[#8f1125] via-[#630917] to-[#3a040c] border-2 border-[#b8253c]/50 flex items-center justify-center cursor-pointer">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full border border-antique/40 flex flex-col items-center justify-center text-antique">
+                        <!-- Gothic Rose / Crest Icon -->
+                        <svg class="w-7 h-7 text-stone-100/90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="rgba(201,169,126,0.2)"/>
+                        </svg>
+                        <span class="font-gothic text-[9px] tracking-widest mt-0.5 text-stone-200">OPEN</span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Unfolded Letter Content (Revealed when opened) -->
+            <div id="letter-content" class="hidden opacity-0 transform translate-y-6 mt-6">
+                <article class="letter-paper relative rounded-2xl p-7 sm:p-11 text-stone-200">
+                    <!-- Corner Ornaments -->
+                    <div class="flex items-center justify-between border-b border-antique/20 pb-4 mb-6">
+                        <div>
+                            <span class="font-sans text-[10px] uppercase tracking-[0.35em] text-blood block">Happy Birthday</span>
+                            <h3 class="font-gothic text-2xl sm:text-3xl text-antique mt-1">My Dearest JIRA,</h3>
+                        </div>
+                        <button type="button" onclick="closeEnvelope()" class="px-3 py-1.5 rounded-lg border border-antique/25 text-xs font-sans tracking-widest uppercase text-stone-400 hover:text-white hover:border-blood transition-colors">
+                            Seal Back
+                        </button>
+                    </div>
+
+                    <div class="space-y-5 text-lg sm:text-xl leading-relaxed text-stone-300 font-normal">
+                        <p>
+                            Happy Birthday, Love. Hari ini bukan cuma soal umurmu yang bertambah, tapi tentang betapa bersyukurnya aku karena dari sekian banyak hal di dunia ini, kamu ada di sampingku—seutuhnya.
+                        </p>
+                        <p>
+                            Aku tahu seberapa kuat kamu berdiri sendiri selama ini, dan aku tahu semua sisi dalam dirimu—yang lembut maupun yang paling dalam. Kamu nggak perlu berpura-pura kuat sendirian lagi. Selama ada aku, kamu punya tempat untuk pulang, bersandar, dan dimiliki sepenuhnya tanpa ragu.
+                        </p>
+                        <p>
+                            Semoga semua hal indah yang kamu suka selalu datang ke hidupmu—bunga-bunga yang cantik, hari-hari yang hangat, dan semua keinginan yang diam-diam kamu simpan. Tetap jadi JIRA yang memikat, yang bikin aku selalu terpaku dan nggak pernah cukup menatapmu.
+                        </p>
+                        <p class="italic text-antique pt-2">
+                            “You are mine to protect, mine to cherish, and mine to adore—today and every dark, quiet night after.”
+                        </p>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-antique/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <p class="font-sans text-xs uppercase tracking-[0.25em] text-stone-500">Forever Yours,</p>
+                            <p class="font-gothic text-lg text-stone-100 mt-1">The One Who Claims Your Heart</p>
+                        </div>
+                        <div class="flex items-center gap-2 text-blood">
+                            <span class="w-2 h-2 rounded-full bg-blood animate-ping"></span>
+                            <span class="font-sans text-xs tracking-widest uppercase text-antique/80">Happy Birthday, JIRA</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: ROLLING COUPLE MEMORIES (FOTO BERDUA ROLLING)
+    ====================================================================== -->
+    <section id="memories-section" class="relative z-20 py-24 overflow-hidden border-t border-antique/10 bg-gradient-to-b from-transparent via-[#0b070a] to-[#070608]">
+        <div class="max-w-4xl mx-auto px-6 text-center mb-12">
+            <span class="font-sans text-[11px] uppercase tracking-[0.35em] text-blood font-semibold">Captured Moments</span>
+            <h2 class="font-gothic text-2xl sm:text-4xl text-stone-100 mt-2 gold-glow">Us, Locked In Time</h2>
+            <p class="text-stone-400 italic text-base sm:text-lg mt-2">
+                Every frame with you feels like a memory I refuse to let go.
+            </p>
+
+            <!-- Subtle Helper Control if opened outside local folder so user can pick the 2 photos directly -->
+            <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+                <label for="photo-upload" class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-full bg-velvet border border-antique/25 hover:border-blood text-xs font-sans tracking-wider uppercase text-antique/90 transition-all">
+                    <svg class="w-3.5 h-3.5 text-blood" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    <span>Select Our 2 Photos (Optional)</span>
+                </label>
+                <input id="photo-upload" type="file" accept="image/*" multiple class="hidden" onchange="handleCustomPhotos(event)">
+            </div>
+        </div>
+
+        <!-- Filmstrip Top Perforation -->
+        <div class="w-full h-4 border-y border-antique/15 bg-[#0c090c] flex items-center justify-around opacity-60 mb-6">
+            <span class="font-sans text-[9px] tracking-[0.5em] text-antique/50 uppercase"> &bull; JIRA &bull; ALWAYS &bull; MINE &bull; FOREVER &bull; JIRA &bull; ALWAYS &bull; MINE &bull; </span>
+        </div>
+
+        <!-- Rolling Marquee Container -->
+        <div class="relative w-full overflow-hidden py-4">
+            <!-- Left & Right Fade Edges -->
+            <div class="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-[#070608] to-transparent z-30"></div>
+            <div class="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-[#070608] to-transparent z-30"></div>
+
+            <!-- Infinite Rolling Track (Duplicated sets for seamless loop) -->
+            <div id="rolling-track" class="rolling-track gap-6 sm:gap-8 px-4">
+                <!-- Set 1 -->
+                <div class="photo-card gothic-frame rounded-2xl p-3.5 sm:p-4 w-64 sm:w-72 flex-shrink-0">
+                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-[#120d11] border border-antique/15">
+                        <img src="WhatsApp Image 2026-12-02 at 6.56.29 PM.jpeg"
+                             alt="Us Together I"
+                             data-slot="0"
+                             onerror="handleImageFallback(this, 'I')"
+                             class="couple-img w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 pointer-events-none"></div>
+                        <span class="absolute bottom-3 left-3 font-gothic text-xs tracking-widest text-antique/90">I. Partners in Crime</span>
+                    </div>
+                    <p class="mt-3 text-center italic text-sm text-stone-400">“My favorite kind of chaos.”</p>
+                </div>
+
+                <div class="photo-card gothic-frame rounded-2xl p-3.5 sm:p-4 w-64 sm:w-72 flex-shrink-0">
+                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-[#120d11] border border-antique/15">
+                        <img src="WhatsApp Image 2026-12-02 at 6.56.29 PM (1).jpeg"
+                             alt="Us Together II"
+                             data-slot="1"
+                             onerror="handleImageFallback(this, 'II')"
+                             class="couple-img w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 pointer-events-none"></div>
+                        <span class="absolute bottom-3 left-3 font-gothic text-xs tracking-widest text-antique/90">II. Close To Me</span>
+                    </div>
+                    <p class="mt-3 text-center italic text-sm text-stone-400">“Right where you belong.”</p>
+                </div>
+
+                <!-- Set 2 (Mirrored for seamless infinite scroll) -->
+                <div class="photo-card gothic-frame rounded-2xl p-3.5 sm:p-4 w-64 sm:w-72 flex-shrink-0">
+                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-[#120d11] border border-antique/15">
+                        <img src="WhatsApp Image 2026-12-02 at 6.56.29 PM.jpeg"
+                             alt="Us Together I"
+                             data-slot="0"
+                             onerror="handleImageFallback(this, 'I')"
+                             class="couple-img w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 pointer-events-none"></div>
+                        <span class="absolute bottom-3 left-3 font-gothic text-xs tracking-widest text-antique/90">III. Unbreakable</span>
+                    </div>
+                    <p class="mt-3 text-center italic text-sm text-stone-400">“No one else comes close.”</p>
+                </div>
+
+                <div class="photo-card gothic-frame rounded-2xl p-3.5 sm:p-4 w-64 sm:w-72 flex-shrink-0">
+                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-[#120d11] border border-antique/15">
+                        <img src="WhatsApp Image 2026-12-02 at 6.56.29 PM (1).jpeg"
+                             alt="Us Together II"
+                             data-slot="1"
+                             onerror="handleImageFallback(this, 'II')"
+                             class="couple-img w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 pointer-events-none"></div>
+                        <span class="absolute bottom-3 left-3 font-gothic text-xs tracking-widest text-antique/90">IV. Always Mine</span>
+                    </div>
+                    <p class="mt-3 text-center italic text-sm text-stone-400">“Every second with you.”</p>
+                </div>
+
+                <!-- Set 3 (Extra buffer for wide screens) -->
+                <div class="photo-card gothic-frame rounded-2xl p-3.5 sm:p-4 w-64 sm:w-72 flex-shrink-0">
+                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-[#120d11] border border-antique/15">
+                        <img src="WhatsApp Image 2026-12-02 at 6.56.29 PM.jpeg"
+                             alt="Us Together I"
+                             data-slot="0"
+                             onerror="handleImageFallback(this, 'I')"
+                             class="couple-img w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 pointer-events-none"></div>
+                        <span class="absolute bottom-3 left-3 font-gothic text-xs tracking-widest text-antique/90">I. Partners in Crime</span>
+                    </div>
+                    <p class="mt-3 text-center italic text-sm text-stone-400">“My favorite kind of chaos.”</p>
+                </div>
+
+                <div class="photo-card gothic-frame rounded-2xl p-3.5 sm:p-4 w-64 sm:w-72 flex-shrink-0">
+                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-[#120d11] border border-antique/15">
+                        <img src="WhatsApp Image 2026-12-02 at 6.56.29 PM (1).jpeg"
+                             alt="Us Together II"
+                             data-slot="1"
+                             onerror="handleImageFallback(this, 'II')"
+                             class="couple-img w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 pointer-events-none"></div>
+                        <span class="absolute bottom-3 left-3 font-gothic text-xs tracking-widest text-antique/90">II. Close To Me</span>
+                    </div>
+                    <p class="mt-3 text-center italic text-sm text-stone-400">“Right where you belong.”</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filmstrip Bottom Perforation -->
+        <div class="w-full h-4 border-y border-antique/15 bg-[#0c090c] flex items-center justify-around opacity-60 mt-6">
+            <span class="font-sans text-[9px] tracking-[0.5em] text-antique/50 uppercase"> &bull; HAPPY BIRTHDAY &bull; JIRA &bull; MY LOVE &bull; HAPPY BIRTHDAY &bull; JIRA &bull; </span>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         FOOTER
+    ====================================================================== -->
+    <footer class="relative z-20 py-14 px-6 text-center border-t border-antique/10">
+        <div class="max-w-md mx-auto">
+            <p class="font-gothic text-xl text-antique tracking-widest">Happy Birthday, JIRA</p>
+            <p class="text-stone-500 italic text-base mt-2">
+                Thank you for being with me, Love.
+            </p>
+            <div class="mt-6 flex justify-center">
+                <span class="inline-block w-12 h-[1px] bg-blood/60"></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT: ENVELOPE INTERACTION, FALLBACK ART & AMBIENT EMBERS
+    ====================================================================== -->
+    <script>
+        let isEnvelopeOpen = false;
+
+        /**
+         * Opens the wax-sealed envelope and smoothly reveals the birthday letter.
+         */
+        function toggleEnvelope() {
+            if (!isEnvelopeOpen) {
+                openEnvelope();
+            }
+        }
+
+        function openEnvelope() {
+            const box = document.getElementById('envelope-box');
+            const hint = document.getElementById('envelope-hint');
+            const letter = document.getElementById('letter-content');
+
+            isEnvelopeOpen = true;
+            box.classList.add('envelope-open');
+            hint.textContent = 'Unsealed for JIRA.';
+
+            // Reveal letter smoothly after flap opens
+            setTimeout(() => {
+                letter.classList.remove('hidden');
+                // Trigger reflow for smooth transition
+                void letter.offsetWidth;
+                letter.classList.remove('opacity-0', 'translate-y-6');
+                letter.classList.add('opacity-100', 'translate-y-0');
+                letter.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 450);
+        }
+
+        /**
+         * Closes the letter and re-seals the envelope.
+         */
+        function closeEnvelope() {
+            const box = document.getElementById('envelope-box');
+            const hint = document.getElementById('envelope-hint');
+            const letter = document.getElementById('letter-content');
+
+            letter.classList.remove('opacity-100', 'translate-y-0');
+            letter.classList.add('opacity-0', 'translate-y-6');
+
+            setTimeout(() => {
+                letter.classList.add('hidden');
+                box.classList.remove('envelope-open');
+                hint.textContent = 'Tap the crimson wax seal to break it open.';
+                isEnvelopeOpen = false;
+            }, 500);
+        }
+
+        /**
+         * Keyboard accessibility for opening envelope
+         */
+        document.getElementById('envelope-card').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openEnvelope();
+            }
+        });
+
+        /**
+         * Graceful Gothic Artwork Fallback if the local WhatsApp filenames are not in the same directory
+         */
+        function handleImageFallback(imgElement, numeral) {
+            // Prevent infinite loop
+            imgElement.onerror = null;
+
+            const parent = imgElement.parentElement;
+            imgElement.style.display = 'none';
+
+            // Avoid duplicating fallback container
+            if (parent.querySelector('.gothic-fallback-art')) return;
+
+            const fallbackDiv = document.createElement('div');
+            fallbackDiv.className = 'gothic-fallback-art w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#1a1017] via-[#0e090c] to-[#170b11]';
+            fallbackDiv.innerHTML = `
+                <svg class="w-16 h-16 text-blood/80 mb-3" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="32" cy="32" r="28" stroke="#c9a97e" stroke-opacity="0.3" stroke-width="1"/>
+                    <path d="M32 48C32 48 16 37.5 16 25.5C16 20.25 20.25 16 25.5 16C28.5 16 31.15 17.4 32 19.6C32.85 17.4 35.5 16 38.5 16C43.75 16 48 20.25 48 25.5C48 37.5 32 48 32 48Z" fill="rgba(153,17,36,0.35)" stroke="#991124" stroke-width="1.5"/>
+                    <path d="M32 10V14M32 50V54M10 32H14M50 32H54" stroke="#c9a97e" stroke-opacity="0.5" stroke-width="1.2"/>
+                </svg>
+                <span class="font-gothic text-sm tracking-[0.25em] text-antique">Memory ${numeral}</span>
+                <span class="font-serif italic text-xs text-stone-400 mt-1">You &amp; JIRA</span>
+            `;
+            parent.insertBefore(fallbackDiv, parent.firstChild);
+        }
+
+        /**
+         * Allows user to load their 2 photos dynamically in browser preview if desired
+         */
+        function handleCustomPhotos(event) {
+            const files = event.target.files;
+            if (!files || files.length === 0) return;
+
+            const slot0Images = document.querySelectorAll('img[data-slot="0"]');
+            const slot1Images = document.querySelectorAll('img[data-slot="1"]');
+
+            if (files[0]) {
+                const url0 = URL.createObjectURL(files[0]);
+                slot0Images.forEach(img => {
+                    const fallback = img.parentElement.querySelector('.gothic-fallback-art');
+                    if (fallback) fallback.remove();
+                    img.style.display = 'block';
+                    img.src = url0;
+                });
+            }
+
+            if (files[1]) {
+                const url1 = URL.createObjectURL(files[1]);
+                slot1Images.forEach(img => {
+                    const fallback = img.parentElement.querySelector('.gothic-fallback-art');
+                    if (fallback) fallback.remove();
+                    img.style.display = 'block';
+                    img.src = url1;
+                });
+            } else if (files[0]) {
+                // If only 1 photo selected, mirror it cleanly
+                const url0 = URL.createObjectURL(files[0]);
+                slot1Images.forEach(img => {
+                    const fallback = img.parentElement.querySelector('.gothic-fallback-art');
+                    if (fallback) fallback.remove();
+                    img.style.display = 'block';
+                    img.src = url0;
+                });
+            }
+        }
+
+        /**
+         * Ambient Floating Embers & Dark Dust Particles on Canvas
+         */
+        window.onload = function() {
+            const canvas = document.getElementById('emberCanvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class Ember {
+                constructor() {
+                    this.reset(true);
+                }
+
+                reset(initial = false) {
+                    this.x = Math.random() * canvas.width;
+                    this.y = initial ? Math.random() * canvas.height : canvas.height + 10;
+                    this.size = Math.random() * 2.2 + 0.6;
+                    this.speedY = Math.random() * 0.45 + 0.15;
+                    this.speedX = (Math.random() - 0.5) * 0.3;
+                    this.alpha = Math.random() * 0.55 + 0.15;
+                    this.isCrimson = Math.random() > 0.35;
+                }
+
+                update() {
+                    this.y -= this.speedY;
+                    this.x += this.speedX + Math.sin(this.y * 0.01) * 0.15;
+                    if (this.y < -10) {
+                        this.reset(false);
+                    }
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.isCrimson
+                        ? `rgba(175, 22, 45, ${this.alpha})`
+                        : `rgba(201, 169, 126, ${this.alpha * 0.6})`;
+                    ctx.fill();
+                }
+            }
+
+            const particleCount = Math.min(55, Math.floor(window.innerWidth / 22));
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Ember());
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+        };
+    </script>
+</body>
+</html>
