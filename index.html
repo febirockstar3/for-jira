@@ -6,10 +6,10 @@
     <title>For JIRA — Happy Birthday, My Love</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cinzel Decorative, Cormorant Garamond, and Inter -->
+    <!-- Google Fonts: Cinzel Decorative, Cormorant Garamond, Inter, and Nosifer (Blood Font) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500&family=Nosifer&display=swap" rel="stylesheet">
     
     <script>
         tailwind.config = {
@@ -19,6 +19,7 @@
                         gothic: ['"Cinzel Decorative"', 'serif'],
                         serif: ['"Cormorant Garamond"', 'serif'],
                         sans: ['"Inter"', 'sans-serif'],
+                        blood: ['"Nosifer"', 'cursive'],
                     },
                     colors: {
                         obsidian: '#070608',
@@ -50,6 +51,11 @@
         /* Glowing Crimson Aura */
         .crimson-glow {
             text-shadow: 0 0 25px rgba(153, 17, 36, 0.55), 0 0 50px rgba(110, 13, 29, 0.3);
+        }
+
+        .blood-drip-glow {
+            color: #b8142b;
+            text-shadow: 0 2px 10px rgba(184, 20, 43, 0.75), 0 0 25px rgba(110, 13, 29, 0.6);
         }
 
         .gold-glow {
@@ -184,7 +190,7 @@
     ====================================================================== -->
     <header class="relative z-20 min-h-screen flex flex-col items-center justify-center px-6 text-center">
         <!-- Top Gothic Ornament SVG -->
-        <div class="animate-opening-1 mb-6 text-antique/70">
+        <div class="animate-opening-1 mb-5 text-antique/70">
             <svg class="w-28 h-10 mx-auto" viewBox="0 0 160 50" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M80 6L86 20L100 25L86 30L80 44L74 30L60 25L74 20L80 6Z" stroke="currentColor" stroke-width="1.2" fill="rgba(153,17,36,0.2)"/>
                 <path d="M52 25H10M108 25H150" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 3"/>
@@ -194,19 +200,24 @@
             </svg>
         </div>
 
+        <!-- Sender Signature with Blood Font -->
+        <p class="animate-opening-1 font-blood text-sm sm:text-base tracking-[0.2em] blood-drip-glow mb-3">
+            From JOE
+        </p>
+
         <!-- Subtle Date / Monogram Tag -->
         <p class="animate-opening-1 font-sans text-xs tracking-[0.4em] uppercase text-antique/80 mb-5">
-            Exclusive To &bull; JIRA
+            Exclusive To &bull; AURA
         </p>
 
         <!-- Main Required Opening Quote -->
         <h1 class="animate-opening-2 font-gothic text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-wide text-stone-100 leading-tight max-w-4xl crimson-glow">
-            “Hey thank you for being with me, <span class="text-blood italic font-serif font-bold">Love</span>”
+            “Hey thank you for being with me, <span class="text-blood italic font-serif font-bold">LOVE</span>”
         </h1>
 
         <!-- Atmospheric Subtext -->
         <p class="animate-opening-3 mt-6 max-w-xl text-lg sm:text-xl italic text-stone-400 leading-relaxed">
-            In a world full of noise and shadows, having you belong beside me is the only thing that feels real.
+            In a world full of noise and shadows, having you BELONG TO ME is the only thing that feels real.
         </p>
 
         <!-- Scroll Down Cue -->
@@ -222,7 +233,7 @@
     <section id="letter-section" class="relative z-20 min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 py-24">
         <div class="text-center mb-12 max-w-lg">
             <span class="font-sans text-[11px] uppercase tracking-[0.35em] text-blood font-semibold">Sealed For Your Eyes Only</span>
-            <h2 class="font-gothic text-2xl sm:text-4xl text-stone-100 mt-2 gold-glow">A Letter For JIRA</h2>
+            <h2 class="font-gothic text-2xl sm:text-4xl text-stone-100 mt-2 gold-glow">A Letter For AURA</h2>
             <p id="envelope-hint" class="text-stone-400 italic text-base sm:text-lg mt-2">
                 Tap the crimson wax seal to break it open.
             </p>
@@ -246,7 +257,16 @@
                 </div>
 
                 <!-- Top Flap -->
-               
+                <div class="envelope-flap absolute top-0 left-0 w-full h-full bg-gradient-to-b from-[#231620] to-[#140d13] border-b border-antique/30 z-20"></div>
+
+                <!-- Recipient Label on Envelope -->
+                <div class="absolute bottom-6 inset-x-0 text-center z-10 pointer-events-none">
+                    <p class="font-gothic text-lg sm:text-xl tracking-[0.25em] text-antique/90">AURA</p>
+                    <p class="font-sans text-[10px] tracking-[0.3em] uppercase text-stone-500 mt-1">Happy Birthday</p>
+                </div>
+
+                <!-- Crimson Wax Seal Button -->
+                <button type="button" id="wax-seal-btn"
                         class="wax-seal absolute top-[54%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-[#8f1125] via-[#630917] to-[#3a040c] border-2 border-[#b8253c]/50 flex items-center justify-center cursor-pointer">
                     <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full border border-antique/40 flex flex-col items-center justify-center text-antique">
                         <!-- Gothic Rose / Crest Icon -->
@@ -265,7 +285,7 @@
                     <div class="flex items-center justify-between border-b border-antique/20 pb-4 mb-6">
                         <div>
                             <span class="font-sans text-[10px] uppercase tracking-[0.35em] text-blood block">Happy Birthday</span>
-                            <h3 class="font-gothic text-2xl sm:text-3xl text-antique mt-1">My Dearest JIRA,</h3>
+                            <h3 class="font-gothic text-2xl sm:text-3xl text-antique mt-1">My Dearest AURA,</h3>
                         </div>
                         <button type="button" onclick="closeEnvelope()" class="px-3 py-1.5 rounded-lg border border-antique/25 text-xs font-sans tracking-widest uppercase text-stone-400 hover:text-white hover:border-blood transition-colors">
                             Seal Back
@@ -274,27 +294,27 @@
 
                     <div class="space-y-5 text-lg sm:text-xl leading-relaxed text-stone-300 font-normal">
                         <p>
-                            Happy Birthday, Love. Hari ini bukan cuma soal umurmu yang bertambah, tapi tentang betapa bersyukurnya aku karena dari sekian banyak hal di dunia ini, kamu ada di sampingku—seutuhnya.
+                            Happy Birthday, Aura. Hari ini bukan cuma soal umurmu yang bertambah, tapi tentang betapa bersyukurnya aku karena dari sekian banyak hal di dunia ini, kamu ada di SISIku. Seutuhnya.
                         </p>
                         <p>
-                            Aku tahu seberapa kuat kamu berdiri sendiri selama ini, dan aku tahu semua sisi dalam dirimu—yang lembut maupun yang paling dalam. Kamu nggak perlu berpura-pura kuat sendirian lagi. Selama ada aku, kamu punya tempat untuk pulang, bersandar, dan dimiliki sepenuhnya tanpa ragu.
+                            Aku tahu seberapa kuat kamu berdiri sendiri selama ini, dan aku tahu semua sisi dalam dirimu, yang terang maupun yang paling gelap. Gausa pura pura kuat sendirian lagi. Selama ada aku, kamu punya tempat untuk pulang, bercerita, dan dimiliki sepenuhnya.
                         </p>
                         <p>
-                            Semoga semua hal indah yang kamu suka selalu datang ke hidupmu—bunga-bunga yang cantik, hari-hari yang hangat, dan semua keinginan yang diam-diam kamu simpan. Tetap jadi JIRA yang memikat, yang bikin aku selalu terpaku dan nggak pernah cukup menatapmu.
+                            Semoga semua hal indah yang kamu suka selalu datang ke hidupmu ya, bunga momiji yang cantik, hari-hari yang hangat, dan semua keinginan yang diam-diam kamu simpan. Tetap jadi AURA yang memikat, yang bikin aku baper setiap hari wkwk.
                         </p>
                         <p class="italic text-antique pt-2">
-                            “You are mine to protect, mine to cherish, and mine to adore—today and every dark, quiet night after.”
+                            “You are mine to protect, mine to cherish, and mine to adore. Today and every dark night after. YOU BELONG TO ME.”
                         </p>
                     </div>
 
                     <div class="mt-8 pt-6 border-t border-antique/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
                             <p class="font-sans text-xs uppercase tracking-[0.25em] text-stone-500">Forever Yours,</p>
-                            <p class="font-gothic text-lg text-stone-100 mt-1">The One Who Claims Your Heart</p>
+                            <p class="font-gothic text-lg text-stone-100 mt-1">The One Who Claims Your Heart, JOE.</p>
                         </div>
                         <div class="flex items-center gap-2 text-blood">
                             <span class="w-2 h-2 rounded-full bg-blood animate-ping"></span>
-                            <span class="font-sans text-xs tracking-widest uppercase text-antique/80">Happy Birthday, JIRA</span>
+                            <span class="font-sans text-xs tracking-widest uppercase text-antique/80">Happy Birthday, AURA</span>
                         </div>
                     </div>
                 </article>
@@ -308,21 +328,10 @@
     <section id="memories-section" class="relative z-20 py-24 overflow-hidden border-t border-antique/10 bg-gradient-to-b from-transparent via-[#0b070a] to-[#070608]">
         <div class="max-w-4xl mx-auto px-6 text-center mb-12">
             <span class="font-sans text-[11px] uppercase tracking-[0.35em] text-blood font-semibold">Captured Moments</span>
-            <h2 class="font-gothic text-2xl sm:text-4xl text-stone-100 mt-2 gold-glow">Us, Locked In Time</h2>
+            <h2 class="font-gothic text-2xl sm:text-4xl text-stone-100 mt-2 gold-glow">love ya.</h2>
             <p class="text-stone-400 italic text-base sm:text-lg mt-2">
-                Every frame with you feels like a memory I refuse to let go.
+                SORRY FOTONYA PAKE AI, KITA BELUM PERNAH KETEMU HAHAHA.
             </p>
-
-            <!-- Subtle Helper Control if opened outside local folder so user can pick the 2 photos directly -->
-            <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
-                <label for="photo-upload" class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-full bg-velvet border border-antique/25 hover:border-blood text-xs font-sans tracking-wider uppercase text-antique/90 transition-all">
-                    <svg class="w-3.5 h-3.5 text-blood" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                    </svg>
-                    <span>Select Our 2 Photos (Optional)</span>
-                </label>
-                <input id="photo-upload" type="file" accept="image/*" multiple class="hidden" onchange="handleCustomPhotos(event)">
-            </div>
         </div>
 
         <!-- Filmstrip Top Perforation -->
@@ -507,16 +516,14 @@
         });
 
         /**
-         * Graceful Gothic Artwork Fallback if the local WhatsApp filenames are not in the same directory
+         * Graceful Gothic Artwork Fallback if the image files are missing
          */
         function handleImageFallback(imgElement, numeral) {
-            // Prevent infinite loop
             imgElement.onerror = null;
 
             const parent = imgElement.parentElement;
             imgElement.style.display = 'none';
 
-            // Avoid duplicating fallback container
             if (parent.querySelector('.gothic-fallback-art')) return;
 
             const fallbackDiv = document.createElement('div');
@@ -531,46 +538,6 @@
                 <span class="font-serif italic text-xs text-stone-400 mt-1">You &amp; JIRA</span>
             `;
             parent.insertBefore(fallbackDiv, parent.firstChild);
-        }
-
-        /**
-         * Allows user to load their 2 photos dynamically in browser preview if desired
-         */
-        function handleCustomPhotos(event) {
-            const files = event.target.files;
-            if (!files || files.length === 0) return;
-
-            const slot0Images = document.querySelectorAll('img[data-slot="0"]');
-            const slot1Images = document.querySelectorAll('img[data-slot="1"]');
-
-            if (files[0]) {
-                const url0 = URL.createObjectURL(files[0]);
-                slot0Images.forEach(img => {
-                    const fallback = img.parentElement.querySelector('.gothic-fallback-art');
-                    if (fallback) fallback.remove();
-                    img.style.display = 'block';
-                    img.src = url0;
-                });
-            }
-
-            if (files[1]) {
-                const url1 = URL.createObjectURL(files[1]);
-                slot1Images.forEach(img => {
-                    const fallback = img.parentElement.querySelector('.gothic-fallback-art');
-                    if (fallback) fallback.remove();
-                    img.style.display = 'block';
-                    img.src = url1;
-                });
-            } else if (files[0]) {
-                // If only 1 photo selected, mirror it cleanly
-                const url0 = URL.createObjectURL(files[0]);
-                slot1Images.forEach(img => {
-                    const fallback = img.parentElement.querySelector('.gothic-fallback-art');
-                    if (fallback) fallback.remove();
-                    img.style.display = 'block';
-                    img.src = url0;
-                });
-            }
         }
 
         /**
